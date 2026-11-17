@@ -14,9 +14,9 @@
 // 为什么闹钟节点不存储被触发的时间戳？因为如果时间戳溢出会导致闹钟链表顺序错乱
 typedef uint32_t TickType_t;
 // 最大延时
-#define LTX_MAX_TICK                    (0xFFFFFFFF-1)
+#define LTX_MAX_TICK                    (TickType_t)(-2)
 // 无限延时，如果设置闹钟时给的是这个那么就不会将闹钟加入闹钟链表
-#define LTX_INFINITE_TICK               (0xFFFFFFFF)
+#define LTX_INFINITE_TICK               (TickType_t)(-1)
 
 /* ------------------------- 核心/线程 数量 ------------------------- */
 #define ltx_cfg_CORE_NUM                1
@@ -24,7 +24,7 @@ typedef uint32_t TickType_t;
 /* ------------------- 空闲休眠与 tickless 开关宏 ------------------- */
 // 需要空闲休眠则打开此宏，不打开则事件循环将不断尝试弹出事件队列头，打开后会进入用户实现的休眠回调
 // V4 版本将不会由调度器操作硬件定时器，而是通过 ltx_hook_idle_in 传递下次唤醒的时间，由外部决定唤醒信号发送时机
-#define ltx_cfg_USE_IDLE_SLEEP
+// #define ltx_cfg_USE_IDLE_SLEEP
 
 /* ------------------- 选择一个对应架构的配置文件 ------------------- */
 #include "ltx_arch_arm_cortex_m.h"

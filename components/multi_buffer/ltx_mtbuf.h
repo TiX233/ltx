@@ -2,8 +2,9 @@
  * @file ltx_mtbuf.h
  * @author realTiX
  * @brief 多消费者多生产者环境下的多缓存管理
- * @version 0.1
+ * @version 0.2
  * @date 2026-03-16 (0.1, 初步完成设计)
+ *       2026-11-16 (0.2, 适配 ltx V4)
  * 
  * @copyright Copyright (c) 2026, realTiX
  * @license Apache-2.0
@@ -49,7 +50,7 @@ int ltx_mtbuf_manager_init(struct ltx_mtbuf_manager_stu *buf_manager, uint8_t bu
 
 // 获取一个可以用于写入数据的空闲 buf 对象的指针，返回 NULL 则表示无空闲 buf 可供写入
 struct ltx_mtbuf_stu *ltx_mtbuf_write_get(struct ltx_mtbuf_manager_stu *buf_manager);
-// 获取一个可以已经填入数据的 buf 对象的指针，返回 NULL 则表示无有效 buf 可供读取
+// 获取一个已经填入数据的 buf 对象的指针，返回 NULL 则表示无有效 buf 可供读取
 struct ltx_mtbuf_stu *ltx_mtbuf_read_get(struct ltx_mtbuf_manager_stu *buf_manager);
 
 // 写入完某个 buf 后将其置为可供读取状态
